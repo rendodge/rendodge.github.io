@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ren Dodge</title>
-<meta name="description" content="Ren Dodge — remote sensing and microbial ecology. Subpixel fire temperature from hyperspectral imagery, urban heat in Baltimore, and open tools for Fiji/ImageJ.">
+<meta name="description" content="Ren Dodge — a scientist who writes code. Imaging instruments and analysis tools for microbial ecology, and remote sensing in Python, ImageJ, QGIS and Google Earth Engine.">
 <style>
 :root {
   --ink:   #1D1C18;
@@ -39,9 +39,15 @@ h1 {
 header p { margin: 0 0 .8em; }
 header p:last-child { margin-bottom: 0; }
 
+.tools {
+  font-size: .93em; color: var(--dim); letter-spacing: .01em;
+  margin-top: 1.6em;
+}
+.tools strong { color: var(--ink); font-weight: 600; }
+
 .affil {
   font-size: .95em; color: var(--dim);
-  padding-top: 1.1em; margin-top: 1.4em; border-top: 1px solid var(--rule);
+  padding-top: 1.1em; margin-top: 1.1em; border-top: 1px solid var(--rule);
 }
 
 /* ----------------------------------------------------------------- section */
@@ -105,18 +111,31 @@ footer {
 
 <header>
   <h1>Ren Dodge</h1>
-  <p class="standfirst">I measure things that are smaller, fainter or more numerous than the
-  instrument was built to see.</p>
+  <p class="standfirst">I'm a scientist who writes code — because the measurement I needed usually
+  didn't have a tool yet.</p>
 
-  <p>That has meant fitting Planck curves across 154 hyperspectral bands to recover the temperature
-  of flaming fronts far smaller than a satellite pixel; tracking a decade of summer surface
-  temperature across Baltimore's neighbourhoods from Landsat thermal imagery; and counting bacterial
-  colonies on agar plates, one well at a time, for microbiome work in the Ludington Lab.</p>
+  <p>Eight years of gut microbiome work, and I built most of the instrument stack it ran on.
+  <strong>FluoroBox</strong>, a plate-imaging platform, and <strong>COUNT ON-IT</strong>, a suite of
+  ImageJ macros, together automate colony counting <strong>96× faster than the standard method</strong>.
+  That workflow is published in <em>JoVE</em> and other labs are using it. Not a script that worked
+  once on my machine — a tool somebody else can install and trust.</p>
 
-  <p>The through-line is instrumentation rather than subject matter: take a measurement that is
-  being averaged away, work out what the sensor can still support, and build the tool that gets it
-  out. Most of that tooling ends up here — reproducible, documented, and written so that somebody
-  who is not me can run it.</p>
+  <p>That is the habit: take data that is messy, repetitive or quietly being averaged away, work out
+  what the measurement can actually support, and build the thing that gets it out. Analysis and
+  publication figures in Python. Everything documented, tested where it can be, and written to be run
+  by someone who is not me.</p>
+
+  <p>Lately I have pointed the same instinct at the planet. Satellite and aerial imagery to measure
+  how a stream restoration changed riparian vegetation. Hyperspectral cubes to recover fire
+  temperatures no thermal sensor on the satellite could see. A decade of Landsat thermal scenes to
+  track summer heat, neighbourhood by neighbourhood, across Baltimore. I am working toward applied
+  environmental data work — watersheds, air quality, remote sensing.</p>
+
+  <p>Before science I spent nearly twenty years as a professional photographer, which is why my tools
+  tend to start with a camera. I am also an FAA Part 107 certified drone pilot.</p>
+
+  <p class="tools"><strong>Python</strong> · <strong>ImageJ/Fiji</strong> · <strong>QGIS</strong> ·
+  <strong>Google Earth Engine</strong></p>
 
   <p class="affil">Johns Hopkins University · Ludington Lab ·
   <a href="https://github.com/rendodge">github.com/rendodge</a></p>
