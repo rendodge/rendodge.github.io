@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ren Dodge</title>
+<meta name="description" content="Ren Dodge — remote sensing and microbial ecology. Subpixel fire temperature from hyperspectral imagery, urban heat in Baltimore, and open tools for Fiji/ImageJ.">
+<style>
+:root {
+  --ink:   #1D1C18;
+  --body:  #3C3A34;
+  --dim:   #6E6C64;
+  --rule:  #E2DFD6;
+  --wash:  #F7F5F0;
+  --accent:#8A3324;
+  --page:  #FFFEFB;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font: 17px/1.65 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: var(--body); background: var(--page);
+  max-width: 52em; margin: 0 auto; padding: 4.5rem 1.6rem 6rem;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+
+/* ---------------------------------------------------------------- masthead */
+
+header { margin-bottom: 3.5rem; }
+h1 {
+  font-size: 2.9em; line-height: 1.1; margin: 0 0 .35em;
+  letter-spacing: -0.025em; color: var(--ink);
+}
+.standfirst { font-size: 1.22em; line-height: 1.5; color: var(--ink); margin: 0 0 1em; }
+header p { margin: 0 0 .8em; }
+header p:last-child { margin-bottom: 0; }
+
+.affil {
+  font-size: .95em; color: var(--dim);
+  padding-top: 1.1em; margin-top: 1.4em; border-top: 1px solid var(--rule);
+}
+
+/* ----------------------------------------------------------------- section */
+
+h2 {
+  font-size: .82em; text-transform: uppercase; letter-spacing: .13em;
+  color: var(--dim); font-weight: 700;
+  margin: 0 0 1.6rem; padding-bottom: .6rem; border-bottom: 1px solid var(--rule);
+}
+
+/* ---------------------------------------------------------------- projects */
+
+.project {
+  display: grid; grid-template-columns: 1fr; gap: 1.3rem;
+  padding: 2.2rem 0; border-bottom: 1px solid var(--rule);
+}
+.project:last-of-type { border-bottom: 0; }
+
+.shot { margin: 0; }
+.shot img {
+  width: 100%; height: auto; display: block;
+  border: 1px solid var(--rule); border-radius: 3px; background: #fff;
+}
+.shot figcaption { font-size: .82em; color: var(--dim); margin-top: .5em; line-height: 1.45; }
+
+/* Stands in for a picture that is not in the repository yet. Deliberately
+   visible rather than a blank box or a stock photograph. */
+.wanted {
+  border: 1.5px dashed #C9C4B6; border-radius: 3px; background: var(--wash);
+  padding: 1.6rem 1.4rem; font-size: .9em; color: var(--dim);
+  display: flex; flex-direction: column; justify-content: center; min-height: 11rem;
+}
+.wanted strong { color: var(--body); display: block; margin-bottom: .35em; }
+
+.project h3 { font-size: 1.32em; line-height: 1.25; margin: 0 0 .15em; color: var(--ink); letter-spacing: -0.015em; }
+.project .kicker { font-size: .84em; color: var(--dim); margin: 0 0 .8em; }
+.project p { margin: 0 0 .9em; }
+
+.links { font-size: .93em; margin: 0; }
+.links a + a { margin-left: 1.1em; }
+
+@media (min-width: 46em) {
+  .project { grid-template-columns: 19rem 1fr; gap: 2rem; align-items: start; }
+  .project.wide { grid-template-columns: 1fr; }
+  .project.wide .shot { margin-bottom: .6rem; }
+}
+
+footer {
+  margin-top: 4rem; padding-top: 1.2rem; border-top: 1px solid var(--rule);
+  font-size: .9em; color: var(--dim);
+}
+
+@media (max-width: 34em) {
+  body { font-size: 16px; padding: 2.5rem 1.2rem 4rem; }
+  h1 { font-size: 2.2em; }
+  .standfirst { font-size: 1.1em; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Ren Dodge</h1>
+  <p class="standfirst">I measure things that are smaller, fainter or more numerous than the
+  instrument was built to see.</p>
+
+  <p>That has meant fitting Planck curves across 154 hyperspectral bands to recover the temperature
+  of flaming fronts far smaller than a satellite pixel; tracking a decade of summer surface
+  temperature across Baltimore's neighbourhoods from Landsat thermal imagery; and counting bacterial
+  colonies on agar plates, one well at a time, for microbiome work in the Ludington Lab.</p>
+
+  <p>The through-line is instrumentation rather than subject matter: take a measurement that is
+  being averaged away, work out what the sensor can still support, and build the tool that gets it
+  out. Most of that tooling ends up here — reproducible, documented, and written so that somebody
+  who is not me can run it.</p>
+
+  <p class="affil">Johns Hopkins University · Ludington Lab ·
+  <a href="https://github.com/rendodge">github.com/rendodge</a></p>
+</header>
+
+<h2>Projects</h2>
+
+<article class="project wide">
+  <figure class="shot">
+    <img src="images/tanager-subpixel-fire.png"
+         alt="Four-panel figure: 148 Tanager subpixel fire detections with VIIRS footprints overlaid, a zoom inside a single VIIRS pixel, the temperature spread VIIRS collapses to one number, and fire radiative power across four sensors.">
+    <figcaption>Monroe Canyon Fire, Utah, 24 July 2025. Within one VIIRS pixel reporting a single
+    temperature, Tanager resolves 36 separate flaming fronts spanning 565 K.</figcaption>
+  </figure>
+  <div>
+    <h3>Subpixel fire temperature — without a thermal band</h3>
+    <p class="kicker">Python · Planet Tanager Open Data Competition, 2026</p>
+    <p>Tanager-1 carries no thermal channel; it stops at 2.5 µm. Flaming combustion nevertheless
+    radiates enough at those wavelengths that a Planck curve fitted across 154 usable bands recovers
+    both the temperature and the fractional area of fires far smaller than a pixel. On the Monroe
+    Canyon Fire this yields 148 subpixel detections at 845 ± 40 K, validated against a VIIRS overpass
+    two and a half minutes later. The point is not that Tanager detects fires — VIIRS and GOES do
+    that better and operationally — but what is happening <em>inside</em> one of their pixels: up to
+    36 flaming fronts spanning 565 K and a 403× range in fractional area, all of it collapsed to one
+    number by the sensors that fire-behaviour and emissions models actually run on. The repository
+    carries the full write-up with its uncertainty budget and stated limits.</p>
+    <p class="links">
+      <a href="https://github.com/rendodge/tanager-subpixel-fire">Repository</a>
+      <a href="https://github.com/rendodge/tanager-subpixel-fire/blob/main/Tanager_Subpixel_Fire_Lightning_Case_Study_Ren_Dodge.pdf">Read the case study (PDF)</a>
+    </p>
+  </div>
+</article>
+
+<article class="project">
+  <div class="wanted">
+    <strong>Image wanted</strong>
+    A screenshot of the Indices plugin running in Fiji — a false-colour composite or an index map
+    with the dialog visible — would show at a glance what the toolkit does.
+  </div>
+  <div>
+    <h3>Planet Tanager hyperspectral toolkit</h3>
+    <p class="kicker">Fiji/ImageJ plugins (Jython) + a matching NumPy engine</p>
+    <p>Hyperspectral scenes arrive as <code>.h5</code> cubes that most people cannot open, let alone
+    explore. This toolkit opens them inside Fiji with no coding at all: load a Tanager
+    surface-reflectance cube as a calibrated band stack, compute any of 57 published spectral indices
+    along with true-colour, Landsat and colour-infrared composites, export georeferenced GeoTIFFs,
+    and plot reflectance against wavelength for any point or region. The formulas live in a single
+    shared module imported by both the Fiji plugin and a CPython engine, so a result obtained by
+    clicking in the interface and one obtained in a notebook come from the same source rather than
+    from two implementations that drift apart.</p>
+    <p class="links">
+      <a href="https://github.com/rendodge/tanager-hyperspectral-fiji">Repository</a>
+    </p>
+  </div>
+</article>
+
+<article class="project">
+  <div class="wanted">
+    <strong>Image wanted</strong>
+    A QGIS export of the trend layer — the per-pixel °C/yr map over the neighbourhood outlines —
+    would carry this project on its own. Nothing rendered is committed to the repository.
+  </div>
+  <div>
+    <h3>Baltimore summer land surface temperature, 2013–2025</h3>
+    <p class="kicker">Landsat 8 thermal · Python + QGIS · Annual NLCD land cover</p>
+    <p>A decade of July–August surface temperature across Baltimore City, built from Landsat
+    Collection 2 surface-temperature scenes and reported by Neighborhood Statistical Area. The
+    difficulty in urban heat work is rarely the thermal data itself but what a trend is measured
+    <em>against</em>: a hot summer and a warming city look alike in absolute temperature. The primary
+    variable here is therefore relative — each pixel against its own scene's city median — with an
+    air-temperature-normalised variant fitted from airport METAR observations at overpass, so that
+    sampling luck can be separated from surface change. Land cover and fractional impervious surface
+    come from Annual NLCD for the same years. Methods and every decision are recorded as a dated,
+    append-only log rather than written up afterwards.</p>
+    <p class="links">
+      <a href="https://github.com/rendodge/Baltimore_LST_2013_2025">Repository</a>
+      <a href="https://github.com/rendodge/Baltimore_LST_2013_2025/blob/main/METHODS.md">Methods record</a>
+    </p>
+  </div>
+</article>
+
+<article class="project">
+  <div class="wanted">
+    <strong>Image wanted</strong>
+    A Gridiron receipt — a plate photograph with the grid, the per-well counts and the colony marks
+    drawn over it — is exactly the right picture, and you have hundreds.
+  </div>
+  <div>
+    <h3>COUNT ON-IT</h3>
+    <p class="kicker">ImageJ macros for Fiji · colony counting</p>
+    <p>Two tools that count bacterial colonies from an ordinary photograph of a plate: Circus for a
+    round petri dish, Gridiron for a rectangular array, well by well. They do not guess what a colony
+    is — you tell them once, by drawing an oval around the smallest thing you would count, and the
+    size filter, the colony scale and the smoothing are all derived from that single measurement.
+    Clumps are divided by shape before size, because two merged colonies are rarely round while one
+    large colony is. A well too confluent to count says so instead of returning a number, and every
+    verdict can be overruled by hand. Each plate leaves a receipt — the photograph with the counting
+    drawn over it — so a number can be checked against the image it came from months later.</p>
+    <p class="links">
+      <a href="https://rendodge.github.io/Count-On-It/">Manual and install</a>
+      <a href="https://github.com/rendodge/Count-On-It">Repository</a>
+    </p>
+  </div>
+</article>
+
+<footer>
+  Built as a static page and served by GitHub Pages from
+  <a href="https://github.com/rendodge/rendodge.github.io">rendodge/rendodge.github.io</a>.
+</footer>
+
+</body>
+</html>
