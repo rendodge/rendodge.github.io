@@ -72,6 +72,7 @@ h2 {
   border: 1px solid var(--rule); border-radius: 3px; background: #fff;
 }
 .shot figcaption { font-size: .82em; color: var(--dim); margin-top: .5em; line-height: 1.45; }
+.mono { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: .92em; }
 
 /* Stands in for a picture that is not in the repository yet. Deliberately
    visible rather than a blank box or a stock photograph. */
@@ -137,7 +138,7 @@ footer {
   <p class="tools"><strong>Python</strong> · <strong>ImageJ/Fiji</strong> · <strong>QGIS</strong> ·
   <strong>Google Earth Engine</strong></p>
 
-  <p class="affil">Johns Hopkins University · Ludington Lab ·
+  <p class="affil">Johns Hopkins University ·
   <a href="https://github.com/rendodge">github.com/rendodge</a></p>
 </header>
 
@@ -145,10 +146,11 @@ footer {
 
 <article class="project wide">
   <figure class="shot">
-    <img src="images/tanager-subpixel-fire.png"
-         alt="Four-panel figure: 148 Tanager subpixel fire detections with VIIRS footprints overlaid, a zoom inside a single VIIRS pixel, the temperature spread VIIRS collapses to one number, and fire radiative power across four sensors.">
-    <figcaption>Monroe Canyon Fire, Utah, 24 July 2025. Within one VIIRS pixel reporting a single
-    temperature, Tanager resolves 36 separate flaming fronts spanning 565 K.</figcaption>
+    <img src="images/tanager-subpixel-fire.webp"
+         alt="Map of the Monroe Canyon Fire on a Tanager short-wave infrared false-colour basemap, brown burn scar against blue unburned ground, with 148 subpixel fire detections plotted as dots coloured by retrieved temperature from about 600 to 1100 K.">
+    <figcaption>Monroe Canyon Fire, Utah, 24 July 2025. 148 subpixel detections, each a Planck fit
+    across 154 bands, median 845 K. Nothing is measured from the basemap — it is there to show where
+    the fire had already been.</figcaption>
   </figure>
   <div>
     <h3>Subpixel fire temperature — without a thermal band</h3>
@@ -170,11 +172,12 @@ footer {
 </article>
 
 <article class="project">
-  <div class="wanted">
-    <strong>Image wanted</strong>
-    A screenshot of the Indices plugin running in Fiji — a false-colour composite or an index map
-    with the dialog visible — would show at a glance what the toolkit does.
-  </div>
+  <figure class="shot">
+    <img src="images/tanager-indices.png"
+         alt="A vegetation index map computed from a Tanager scene: a rotated rectangular swath rendered red through yellow to green, with a dense green block of healthy vegetation at the centre and drainage lines picked out in red.">
+    <figcaption>A spectral index computed straight from the cube and rendered in Fiji — one of 57,
+    all from the same shared formula module.</figcaption>
+  </figure>
   <div>
     <h3>Planet Tanager hyperspectral toolkit</h3>
     <p class="kicker">Fiji/ImageJ plugins (Jython) + a matching NumPy engine</p>
@@ -193,11 +196,12 @@ footer {
 </article>
 
 <article class="project">
-  <div class="wanted">
-    <strong>Image wanted</strong>
-    A QGIS export of the trend layer — the per-pixel °C/yr map over the neighbourhood outlines —
-    would carry this project on its own. Nothing rendered is committed to the repository.
-  </div>
+  <figure class="shot">
+    <img src="images/baltimore-lst-change.webp"
+         alt="Map of Baltimore City shaded by change in July–August land surface temperature between 2013 and 2025, from blue for cooling through yellow to deep red for more than 1 °C of warming, with neighbourhood boundaries drawn over it.">
+    <figcaption>Change in peak-summer surface temperature, 2013–2025, by pixel, with Neighborhood
+    Statistical Area boundaries over it.</figcaption>
+  </figure>
   <div>
     <h3>Baltimore summer land surface temperature, 2013–2025</h3>
     <p class="kicker">Landsat 8 thermal · Python + QGIS · Annual NLCD land cover</p>
@@ -217,12 +221,13 @@ footer {
   </div>
 </article>
 
-<article class="project">
-  <div class="wanted">
-    <strong>Image wanted</strong>
-    A Gridiron receipt — a plate photograph with the grid, the per-well counts and the colony marks
-    drawn over it — is exactly the right picture, and you have hundreds.
-  </div>
+<article class="project wide">
+  <figure class="shot">
+    <img src="images/count-on-it-receipt.jpg"
+         alt="A Gridiron receipt: a photograph of an 8 by 12 array of agar spots, each well outlined in cyan and labelled A–H and 1–12, individual colonies ringed in yellow and clumps in red, a count printed in each well, confluent wells marked N/A in orange, and a band along the bottom reading 'Colonies counted = 492 (8 x 12 wells, 49 N/A)'.">
+    <figcaption>A Gridiron receipt. 492 colonies across 96 wells; the 49 too confluent to count say
+    <span class="mono">N/A</span> instead of returning a number.</figcaption>
+  </figure>
   <div>
     <h3>COUNT ON-IT</h3>
     <p class="kicker">ImageJ macros for Fiji · colony counting</p>
