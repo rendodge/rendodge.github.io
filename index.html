@@ -18,11 +18,33 @@
 
 * { box-sizing: border-box; }
 
+/* The full-bleed banner below is width:100vw inside a centred column, which
+   on a page with a vertical scrollbar would otherwise add a horizontal one. */
+html { overflow-x: hidden; }
+
 body {
   font: 17px/1.65 "Helvetica Neue", Helvetica, Arial, sans-serif;
   color: var(--body); background: var(--page);
-  max-width: 52em; margin: 0 auto; padding: 4.5rem 1.6rem 6rem;
+  max-width: 52em; margin: 0 auto; padding: 0 1.6rem 6rem;
   -webkit-font-smoothing: antialiased;
+}
+
+/* ------------------------------------------------------------------ banner */
+
+/* Breaks out of the 52em column to the full window width: the negative margin
+   is exactly the distance from the column edge to the viewport edge. */
+.banner {
+  margin: 0 calc(50% - 50vw) 3.2rem;
+  width: 100vw;
+  border-bottom: 1px solid var(--rule);
+}
+.banner img {
+  display: block; width: 100%;
+  height: clamp(130px, 21vw, 250px);
+  /* A thin strip, so the vertical anchor does the composing: 58% holds the
+     head and the skyline in frame while the empty sky above and the legs
+     below fall outside the crop at every width. */
+  object-fit: cover; object-position: center 58%;
 }
 
 a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
@@ -109,6 +131,11 @@ footer {
 </style>
 </head>
 <body>
+
+<div class="banner">
+  <img src="images/banner.webp"
+       alt="Ren Dodge standing on a dirt track along a ridge, hands in pockets, with a forested valley falling away behind and a granite mountain range on the horizon under a wide sky of broken cloud.">
+</div>
 
 <header>
   <h1>Ren Dodge</h1>
