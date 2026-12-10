@@ -14,3 +14,5 @@ Two images in `images/` are not used by the page:
   the fire project as a second image.
 - `baltimore-lst-change.webp` — the 2013–2025 trend map, replaced when the
   Baltimore card became the stream-corridor analysis.
+- `tanager-indices.png` — a single index map, replaced by the workflow figure
+  on the toolkit card.
