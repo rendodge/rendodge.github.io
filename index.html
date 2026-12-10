@@ -224,26 +224,37 @@ footer {
 
 <article class="project">
   <figure class="shot">
-    <img src="images/baltimore-lst-change.webp"
-         alt="Map of Baltimore City shaded by change in July–August land surface temperature between 2013 and 2025, from blue for cooling through yellow to deep red for more than 1 °C of warming, with neighbourhood boundaries drawn over it.">
-    <figcaption>Change in peak-summer surface temperature, 2013–2025, by pixel, with Neighborhood
-    Statistical Area boundaries over it.</figcaption>
+    <img src="images/baltimore-stream-corridors.png"
+         alt="Two maps of Baltimore City side by side. The left shades summer surface temperature from blue to red against the city median; the right shades tree canopy cover from white to dark green. The cool network on the left follows the forested stream valleys on the right. Below, a bar chart of corridor temperature by canopy band.">
+    <figcaption>Summer surface temperature and tree canopy, side by side. The cool network through
+    the city follows the stream valleys — and tracks how much forest is in them.</figcaption>
   </figure>
   <div>
-    <h3>Baltimore summer land surface temperature, 2013–2025</h3>
-    <p class="kicker">Landsat 8 thermal · Python + QGIS · Annual NLCD land cover</p>
-    <p>A decade of July–August surface temperature across Baltimore City, built from Landsat
-    Collection 2 surface-temperature scenes and reported by Neighborhood Statistical Area. The
-    difficulty in urban heat work is rarely the thermal data itself but what a trend is measured
-    <em>against</em>: a hot summer and a warming city look alike in absolute temperature. The primary
-    variable here is therefore relative — each pixel against its own scene's city median — with an
-    air-temperature-normalised variant fitted from airport METAR observations at overpass, so that
-    sampling luck can be separated from surface change. Land cover and fractional impervious surface
-    come from Annual NLCD for the same years. Methods and every decision are recorded as a dated,
-    append-only log rather than written up afterwards.</p>
+    <h3>Baltimore's coolest surfaces are its forested stream corridors</h3>
+    <p class="kicker">Landsat 8 thermal · Google Earth Engine · QGIS · 2013–2025</p>
+    <p>Thirteen summers of July–August surface temperature across Baltimore City, from Landsat
+    Collection 2. The hard part of urban heat work is rarely the thermal data but what a trend is
+    measured <em>against</em> — a hot summer and a warming city look identical in absolute degrees —
+    so every pixel here is differenced against its own scene's city median. That removes the weather
+    and leaves the geography.</p>
+    <p>Set against tree canopy and the stream network, the geography turns out to be specific.
+    <strong>Land within 60 m of a stream is 8% of the city but 26% of its coolest ground.</strong>
+    And the water is not what does the cooling: along the <em>same</em> corridors, with the same
+    water, temperature tracks how much forest is present — <strong>−2.7 °C</strong> below the city
+    median where canopy is under 25%, <strong>−7.7 °C</strong> where it is over 75%. Resolved
+    further, three properties of the forest each carry their own coefficient: about −0.7 °C per ten
+    points of canopy cover, −0.6 °C per five metres of canopy height, and −0.6 °C per ten points of
+    canopy <em>continuity</em> along the stream. Amount, height and continuity are separate levers,
+    and a corridor can be well-covered but short, or tall but broken.</p>
+    <p>That turns a truism into an instruction: it says where a limited planting budget buys the
+    most degrees, and it gives a completed project something to be measured against afterwards. The
+    Earth Engine repository carries the scripts, a write-up with the caveats stated, and a
+    corridor script that reproduces the result from the public catalogue — independently of the
+    pipeline that first produced it.</p>
     <p class="links">
-      <a href="https://github.com/rendodge/Baltimore_LST_2013_2025">Repository</a>
-      <a href="https://github.com/rendodge/Baltimore_LST_2013_2025/blob/main/METHODS.md">Methods record</a>
+      <a href="https://github.com/rendodge/earthengine-scripts">Earth Engine scripts</a>
+      <a href="https://github.com/rendodge/earthengine-scripts/blob/master/results/REPORT.md">Read the report</a>
+      <a href="https://github.com/rendodge/Baltimore_LST_2013_2025">Landsat pipeline</a>
     </p>
   </div>
 </article>

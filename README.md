@@ -8,6 +8,9 @@ dependencies. Edit the file, commit, push; Pages rebuilds in about a minute.
 `images/` holds one picture per project. All four are mine, straight from the
 work rather than from a stock library.
 
-`tanager-sensor-footprints.webp` is not used by the page yet — it is the
-same-ground-three-sensors figure, kept here because it would suit the fire
-project as a second image.
+Two images in `images/` are not used by the page:
+
+- `tanager-sensor-footprints.webp` — same ground, three sensors; would suit
+  the fire project as a second image.
+- `baltimore-lst-change.webp` — the 2013–2025 trend map, replaced when the
+  Baltimore card became the stream-corridor analysis.
