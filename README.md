@@ -8,11 +8,13 @@ dependencies. Edit the file, commit, push; Pages rebuilds in about a minute.
 `images/` holds one picture per project. All four are mine, straight from the
 work rather than from a stock library.
 
-Two images in `images/` are not used by the page:
+Some images in `images/` are not used by the page:
 
 - `tanager-sensor-footprints.webp` — same ground, three sensors; would suit
   the fire project as a second image.
 - `baltimore-lst-change.webp` — the 2013–2025 trend map, replaced when the
   Baltimore card became the stream-corridor analysis.
+- `baltimore-stream-corridors.png` — the citywide Landsat corridor figure,
+  replaced when that card became the Stony Run–Jones Falls confluence transect.
 - `tanager-indices.png` — a single index map, replaced by the workflow figure
   on the toolkit card.
