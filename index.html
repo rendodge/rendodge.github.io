@@ -222,39 +222,35 @@ footer {
   </div>
 </article>
 
-<article class="project">
+<article class="project wide">
   <figure class="shot">
-    <img src="images/baltimore-stream-corridors.png"
-         alt="Two maps of Baltimore City side by side. The left shades summer surface temperature from blue to red against the city median; the right shades tree canopy cover from white to dark green. The cool network on the left follows the forested stream valleys on the right. Below, a bar chart of corridor temperature by canopy band.">
-    <figcaption>Summer surface temperature and tree canopy, side by side. The cool network through
-    the city follows the stream valleys — and tracks how much forest is in them.</figcaption>
+    <img src="images/confluence-modeled-airtemp.webp"
+         alt="A rotated map of the Jones Falls valley at the Stony Run confluence in Baltimore, shaded from red to blue by modeled air temperature. The western upland is red, around 37 to 39 °C; the valley floor along the stream is blue, around 34 to 35 °C. Numbered circles mark the 21 measured stops, coloured by their measured temperature. Grey patches are outside the model's training range.">
+    <figcaption>Modeled air temperature across the Jones Falls valley, 1 July 2026, from drone surface
+    temperature, elevation and tree canopy (exploratory; held-out error 0.82 °C). Dots are the measured
+    stops; grey is outside the range the model was trained on. Thermal imaging: Katie O'Meara.</figcaption>
   </figure>
   <div>
-    <h3>Baltimore's coolest surfaces are its forested stream corridors</h3>
-    <p class="kicker">Landsat 8 thermal · Google Earth Engine · QGIS · 2013–2025</p>
-    <p>Thirteen summers of July–August surface temperature across Baltimore City, from Landsat
-    Collection 2. The hard part of urban heat work is rarely the thermal data but what a trend is
-    measured <em>against</em> — a hot summer and a warming city look identical in absolute degrees —
-    so every pixel here is differenced against its own scene's city median. That removes the weather
-    and leaves the geography.</p>
-    <p>Set against tree canopy and the stream network, the geography turns out to be specific.
-    <strong>Land within 60 m of a stream is 8% of the city but 26% of its coolest ground.</strong>
-    And the water is not what does the cooling: along the <em>same</em> corridors, with the same
-    water, temperature tracks how much forest is present — <strong>−2.7 °C</strong> below the city
-    median where canopy is under 25%, <strong>−7.7 °C</strong> where it is over 75%. Resolved
-    further, three properties of the forest each carry their own coefficient: about −0.7 °C per ten
-    points of canopy cover, −0.6 °C per five metres of canopy height, and −0.6 °C per ten points of
-    canopy <em>continuity</em> along the stream. Amount, height and continuity are separate levers,
-    and a corridor can be well-covered but short, or tall but broken.</p>
-    <p>That turns a truism into an instruction: it says where a limited planting budget buys the
-    most degrees, and it gives a completed project something to be measured against afterwards. The
-    Earth Engine repository carries the scripts, a write-up with the caveats stated, and a
-    corridor script that reproduces the result from the public catalogue — independently of the
-    pipeline that first produced it.</p>
+    <h3>It's cooler down by the stream</h3>
+    <p class="kicker">Drone thermal · handheld air-temperature transect · 1 m land cover and lidar · Python · July 2026</p>
+    <p>One hot midday at the Stony Run–Jones Falls confluence in Baltimore. Katie O'Meara flew a
+    radiometric drone survey of the valley while I walked a transect through it, reading air
+    temperature and humidity at 39 stops. Then the two were laid over 1 m land cover and lidar
+    elevation to ask a plain question: is it cooler by the stream?</p>
+    <p>It is. <strong>Within 20 m of the channel the air was about 1.9 °C cooler and the ground
+    surface about 8.1 °C cooler</strong> than across the rest of the valley. The interesting part is
+    what the two temperatures disagree on. Surface temperature barely predicts air temperature here
+    (r = 0.31), and adding it to a model makes held-out predictions no better. What does predict the
+    air is the shape of the ground and what grows on it: lower ground is cooler, and every ten points
+    of tree canopy within 50 m is worth about −0.4 °C. In the air, &ldquo;by the stream&rdquo; and
+    &ldquo;on the valley floor&rdquo; turn out to be the same signal.</p>
+    <p>It sits under a citywide result from thirteen summers of Landsat: Baltimore's coolest surfaces
+    are its forested stream corridors. The transect is that pattern measured at the height people
+    actually stand, with the caveats a single walk deserves stated in the repository.</p>
     <p class="links">
-      <a href="https://github.com/rendodge/earthengine-scripts">Earth Engine scripts</a>
-      <a href="https://github.com/rendodge/earthengine-scripts/blob/master/results/REPORT.md">Read the report</a>
-      <a href="https://github.com/rendodge/Baltimore_LST_2013_2025">Landsat pipeline</a>
+      <a href="https://rendodge.github.io/JF-Stony-Run-Confluence-LST-Transect-2026/">Dashboard</a>
+      <a href="https://github.com/rendodge/JF-Stony-Run-Confluence-LST-Transect-2026">Repository</a>
+      <a href="https://github.com/rendodge/earthengine-scripts/blob/master/results/REPORT.md">Citywide Landsat report</a>
     </p>
   </div>
 </article>
