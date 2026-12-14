@@ -14,6 +14,8 @@ Some images in `images/` are not used by the page:
   the fire project as a second image.
 - `baltimore-lst-change.webp` — the 2013–2025 trend map, replaced when the
   Baltimore card became the stream-corridor analysis.
+- `confluence-modeled-airtemp.webp` — the exploratory modeled air-temperature map,
+  replaced by the valley side view (elevation + air temperature).
 - `baltimore-stream-corridors.png` — the citywide Landsat corridor figure,
   replaced when that card became the Stony Run–Jones Falls confluence transect.
 - `tanager-indices.png` — a single index map, replaced by the workflow figure
