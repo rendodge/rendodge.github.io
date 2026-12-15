@@ -91,6 +91,9 @@ h2.later { margin-top: 3.5rem; }
 .project:last-of-type { border-bottom: 0; }
 
 .shot { margin: 0; }
+/* Project thumbnails are squares beside the text; non-square images are centre-cropped. */
+.project .shot img { aspect-ratio: 1 / 1; object-fit: cover; }
+.project .shot img.fit { object-fit: contain; }   /* figures whose edges carry labels: letterbox, don't crop */
 .shot img {
   width: 100%; height: auto; display: block;
   border: 1px solid var(--rule); border-radius: 3px; background: #fff;
@@ -172,9 +175,9 @@ footer {
 
 <h2>Projects</h2>
 
-<article class="project wide">
+<article class="project">
   <figure class="shot">
-    <img src="images/tanager-subpixel-fire.webp"
+    <img class="fit" src="images/tanager-subpixel-fire.webp"
          alt="Map of the Monroe Canyon Fire on a Tanager short-wave infrared false-colour basemap, brown burn scar against blue unburned ground, with 148 subpixel fire detections plotted as dots coloured by retrieved temperature from about 600 to 1100 K.">
     <figcaption>Monroe Canyon Fire, Utah, 24 July 2025. 148 subpixel detections, each a Planck fit
     across 154 bands, median 845 K. Nothing is measured from the basemap — it is there to show where
@@ -199,7 +202,7 @@ footer {
   </div>
 </article>
 
-<article class="project wide">
+<article class="project">
   <figure class="shot">
     <img src="images/tanager-workflow.png"
          alt="Workflow diagram. At the top, an illustration of the Tanager satellite dispersing light into a spectrum over the Earth. An arrow leads down to a box reading &quot;Tanager H5 hyperspectral indices — ImageJ / Fiji plugin, 57 spectral indices from one cube&quot;. Three arrows then fan out to three maps of the same scene, labelled RGB, NDVI and NDWI.">
@@ -223,7 +226,7 @@ footer {
   </div>
 </article>
 
-<article class="project wide">
+<article class="project">
   <figure class="shot">
     <img src="images/confluence-montage.webp"
          alt="A square montage. Top: a map of the Jones Falls valley at the Stony Run confluence shaded by modeled air temperature, red on the western upland and blue along the stream, with the 21 measured stops marked. Inset at top left: a hand holding a handheld thermometer beside the Jones Falls at stop 18, reading 33.0 °C and 55.7% humidity. Bottom: a side view across the valley, the ground profile dropping from about 59 m to 20 m at the stream, with air temperature at each stop and a moving average falling from about 38 °C on the upland to about 35 °C on the valley floor.">
@@ -257,9 +260,9 @@ footer {
   </div>
 </article>
 
-<article class="project wide">
+<article class="project">
   <figure class="shot">
-    <img src="images/count-on-it-receipt.jpg"
+    <img class="fit" src="images/count-on-it-receipt.jpg"
          alt="A Gridiron receipt: a photograph of an 8 by 12 array of agar spots, each well outlined in cyan and labelled A–H and 1–12, individual colonies ringed in yellow and clumps in red, a count printed in each well, confluent wells marked N/A in orange, and a band along the bottom reading 'Colonies counted = 492 (8 x 12 wells, 49 N/A)'.">
     <figcaption>A Gridiron receipt. 492 colonies across 96 wells; the 49 too confluent to count say
     <span class="mono">N/A</span> instead of returning a number.</figcaption>
